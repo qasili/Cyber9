@@ -1,0 +1,12 @@
+apiVersion: v2
+name: cyber9
+description: Cyber9 panel, PostgreSQL and cyber9-runner with the Kubernetes sandbox backend (no container runtime socket).
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+# ValidatingAdmissionPolicy with the CEL cidr() and quantity() libraries.
+kubeVersion: ">=1.31.0-0"
+keywords:
+  - pentest
+  - security
+  - sandbox

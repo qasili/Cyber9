@@ -1,0 +1,20 @@
+# Cyber9 sandbox runner service (CONTRACT.md §2).
+# The ONLY component that mounts /var/run/docker.sock.
+FROM --platform=$BUILDPLATFORM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+COPY sandbox/ ./sandbox/
+COPY internal/managementnet/ ./internal/managementnet/
+COPY cmd/cyber9-runner/ ./cmd/cyber9-runner/
+ARG CYBER9_VERSION=dev
+ARG TARGETOS=linux
+ARG TARGETARCH
+RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath \
+    -ldflags="-s -w -X main.version=${CYBER9_VERSION}" \
+    -o /out/cyber9-runner ./cmd/cyber9-runner
+
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
+COPY --from=build /out/cyber9-runner /usr/local/bin/cyber9-runner
+EXPOSE 8789
+ENTRYPOINT ["/usr/local/bin/cyber9-runner"]
