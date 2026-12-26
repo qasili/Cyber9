@@ -1,4 +1,4 @@
-# Cyber9 — Locally hosted security assessment platform built around a multi-agent planner, parallel workers, a dual-graph knowledge model, evidence capture, vulnerability verification and operator-controlled execution.
+# Cyber9 — Locally hosted security assessment platform with operator-controlled execution.
 
 Cyber9 is a research-oriented derivative of **ARTEX**, developed and extended as part of ongoing empirical security research into security-assessment workflows, evidence handling, and network egress inspection. It retains the underlying direction of an agent-assisted security assessment platform while introducing a reworked implementation, updated capabilities, and controls intended to support repeatable investigation and evaluation.
 
