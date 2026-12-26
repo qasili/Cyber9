@@ -1,4 +1,4 @@
-# Cyber9 — research-oriented security assessment platform
+# Cyber9 — Locally hosted security assessment platform built around a multi-agent planner, parallel workers, a dual-graph knowledge model, evidence capture, vulnerability verification and operator-controlled execution.
 
 Cyber9 is a research-oriented derivative of **ARTEX**, developed and extended as part of ongoing empirical security research into security-assessment workflows, evidence handling, and network egress inspection. It retains the underlying direction of an agent-assisted security assessment platform while introducing a reworked implementation, updated capabilities, and controls intended to support repeatable investigation and evaluation.
 
@@ -30,7 +30,7 @@ The Windows launcher accepts `status`, `logs`, `restart`, `stop`, `down`, `rebui
 
 Install Docker Engine or Docker Desktop, Docker Compose v2, and Buildx. From the extracted source directory, run:
 
-```bash
+```
 ./cyber9.sh start
 ```
 
@@ -45,12 +45,8 @@ The initial administrator account identifier is **Cyber9**. Use the setup token 
 Cyber9 supports locally hosted inference through Ollama and other OpenAI-compatible local endpoints. To use DeepSeek locally:
 
 1. Install Ollama on the host.
-2. Download a model, such as `deepseek-r1:8b`:
-
-   ```bash
+2. Download a model, such as `deepseek-r1:8b`:\
    ollama pull deepseek-r1:8b
-   ```
-
 3. Configure a model profile under **System → LLM** with base URL `http://host.docker.internal:11434` and model tag `deepseek-r1:8b`.
 4. Where private endpoint routing is required, set `CYBER9_LLM_PRIVATE_ENDPOINTS=host.docker.internal:11434` in `.env`.
 5. Restart Cyber9.
@@ -87,7 +83,7 @@ PostgreSQL and application data use persistent Docker volumes on Docker Desktop.
 
 Useful manual Compose commands on Docker Desktop:
 
-```bash
+```
 docker compose -p cyber9 -f docker-compose.yml -f docker-compose.desktop.yml ps
 docker compose -p cyber9 -f docker-compose.yml -f docker-compose.desktop.yml logs -f cyber9
 ```
