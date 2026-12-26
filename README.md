@@ -1,4 +1,4 @@
-# Cyber9 — Locally hosted security assessment platform with operator-controlled execution.
+# Cyber9 — Locally hosted security assessment platform, with operator-controlled execution.
 
 Cyber9 is a research-oriented derivative of **ARTEX**, developed and extended as part of ongoing empirical security research into security-assessment workflows, evidence handling, and network egress inspection. It retains the underlying direction of an agent-assisted security assessment platform while introducing a reworked implementation, updated capabilities, and controls intended to support repeatable investigation and evaluation.
 
@@ -7,12 +7,6 @@ A central research focus is the inspection and control of outbound network activ
 Cyber9 combines a Go backend, a Next.js operator console, PostgreSQL persistence, Docker-isolated workers, a multi-agent planner, parallel execution, and a dual-graph knowledge model. It is designed for controlled, authorised security assessment and experimentation. It should be operated responsibly and only against systems for which the operator has explicit permission.
 
 > **Research and responsible-use notice:** Cyber9 is a security assessment and research platform, not a blanket authorisation to test systems and not a guarantee that every assessment action is safe or appropriate. Use it only within a documented scope and with the required approvals. Preserve the egress restrictions and approval gates, review actions before execution, and comply with applicable law, organisational policy, and the terms governing each target.
-
-## Relationship to ARTEX
-
-Cyber9 is derived from ARTEX and is being developed as part of an ongoing empirical security research programme. The project should therefore be understood as a research-oriented derivative rather than an unrelated product. Its implementation and feature set have been adapted to support investigation of agent-driven assessment, controlled execution, evidence collection, and egress behaviour.
-
-Where ARTEX source code, design, or other material is retained, modified, or redistributed, the applicable original licence and attribution requirements must be respected. Review the repository's `LICENSE` file and preserve any required copyright notices, licence text, and third-party acknowledgements. This README does not replace or modify those legal terms.
 
 ## Quick start — Windows 10/11
 
@@ -124,5 +118,3 @@ For research reporting, distinguish between features implemented in the source, 
 ## Research and contribution notes
 
 Cyber9 is intended to support empirical investigation of security-assessment systems, including agent coordination, execution control, evidence quality, and egress inspection. Research claims should be supported by recorded experiments, reproducible configurations, and clearly stated limitations. When publishing results, identify the Cyber9 version, environment, model and tool configuration, test scope, and evaluation procedure.
-
-Contributions and derivative distributions should retain applicable ARTEX notices and comply with the licence terms for all included components and dependencies. Review third-party licences before redistribution.
